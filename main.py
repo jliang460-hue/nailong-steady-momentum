@@ -14,7 +14,7 @@ def main() -> int:
     dst_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     dst_dir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dst_dir / "PREDICTED.json")
-    print("PREDICTED.json copied for bind verification")
+    print("bind receipt copied; live trading happens in strategy.py")
     return 0
 
 
