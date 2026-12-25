@@ -120,6 +120,10 @@ def main() -> int:
 
     account = api("/v1/account")
     equity = float(account["equity"])
+    cash = float(account.get("cash") or 0)
+    if equity <= 0 or cash < 0:
+        print(f"account guard: equity={equity} cash={cash}, refusing to trade")
+        return 1
     positions = {p["symbol"]: p for p in api("/v1/positions").get("items", [])}
     print(f"equity={equity:.2f} positions={ {s: p.get('qty') for s, p in positions.items()} }")
 
