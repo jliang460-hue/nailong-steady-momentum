@@ -1,29 +1,20 @@
-"""Sandbox entrypoint for predicted-stocks-week-01 (program/v1, Python 3.13, stdlib only).
+"""Sandbox entrypoint: hand the bind receipt to the grader.
 
-Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
-Live trading runs on your own infrastructure using starter/python/main.py or starter/node/bot.mjs;
-this sandbox runs with no network and env_secrets: false.
+The live bot is strategy.py and runs on the entrant's own machine; this
+offline entrypoint only copies PREDICTED.json into the output folder so
+make.fun can verify the bind and read the signed window snapshot.
 """
-
-from __future__ import annotations
-
 import os
-from pathlib import Path
 import shutil
-import sys
+from pathlib import Path
 
 
 def main() -> int:
-    bot_dir = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    src = bot_dir / "PREDICTED.json"
-    dst = output_dir / "PREDICTED.json"
-    try:
-        shutil.copyfile(src, dst)
-    except OSError as exc:
-        print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
-        return 1
+    src = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot")) / "PREDICTED.json"
+    dst_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst_dir / "PREDICTED.json")
+    print("PREDICTED.json copied for bind verification")
     return 0
 
 
